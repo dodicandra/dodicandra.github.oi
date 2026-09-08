@@ -1,6 +1,9 @@
 // Global data variable
 let portfolioData = null;
 
+// Harus sama dengan breakpoint responsive di style.css
+const MOBILE_BREAKPOINT_PX = 768;
+
 // Load data from JSON file
 async function loadData() {
   try {
@@ -380,6 +383,54 @@ function renderContact() {
     `;
 }
 
+// Mobile hamburger navigation
+function setupMobileNav() {
+  const toggle = document.getElementById("nav-toggle");
+  const menu = document.getElementById("nav-links");
+
+  if (!toggle || !menu) {
+    console.warn("Mobile nav elements not found, skipping hamburger setup");
+    return;
+  }
+
+  const setOpen = (isOpen) => {
+    toggle.classList.toggle("is-open", isOpen);
+    menu.classList.toggle("is-open", isOpen);
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    toggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+  };
+
+  const isOpen = () => menu.classList.contains("is-open");
+
+  toggle.addEventListener("click", (event) => {
+    event.stopPropagation();
+    setOpen(!isOpen());
+  });
+
+  // Tutup setelah memilih menu
+  menu.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setOpen(false);
+  });
+
+  // Tutup saat klik di luar area nav
+  document.addEventListener("click", (event) => {
+    if (isOpen() && !event.target.closest("nav")) setOpen(false);
+  });
+
+  // Tutup dengan tombol Escape
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isOpen()) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  // Reset state saat kembali ke layout desktop
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > MOBILE_BREAKPOINT_PX && isOpen()) setOpen(false);
+  });
+}
+
 // Initialize animations and interactions
 function initializeAnimations() {
   // Smooth scroll animation
@@ -439,6 +490,7 @@ function handleProfileImageError() {
 
 // Initialize on page load
 document.addEventListener("DOMContentLoaded", function () {
+  setupMobileNav();
   handleProfileImageError();
   loadData();
 });

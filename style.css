@@ -168,6 +168,53 @@ nav {
   width: 100%;
 }
 
+/* Hamburger toggle — hanya tampil di viewport mobile */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.nav-toggle:hover {
+  background: var(--glass-fill-hover);
+  border-color: var(--glass-border-hv);
+}
+
+.nav-toggle:focus-visible {
+  outline: 2px solid var(--accent-violet);
+  outline-offset: 2px;
+}
+
+.nav-toggle-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text-primary);
+  transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+.nav-toggle.is-open .nav-toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle.is-open .nav-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.is-open .nav-toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
 /* ─── Hero Section ───────────────────────────────────────────── */
 
 .hero {
@@ -899,6 +946,8 @@ footer p + p {
   .experience-group,
   .project-card,
   .contact-item,
+  .nav-links,
+  .nav-toggle-bar,
   .btn {
     transition: none;
   }
@@ -930,14 +979,59 @@ footer p + p {
   }
 
   nav {
-    justify-content: center;
+    justify-content: flex-end;
   }
 
+  /* Samakan tone header dengan panel saat menu terbuka */
+  header:has(.nav-links.is-open) {
+    background: #080c14;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  /* Panel dropdown di bawah header, tertutup secara default */
   .nav-links {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 18px;
-    font-size: 13px;
+    position: absolute;
+    top: calc(100% + 20px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 0;
+    background: #080c14;
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.9);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+  }
+
+  .nav-links.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 14px 20px;
+    font-size: 15px;
+    transition: color 0.3s, background 0.3s;
+  }
+
+  .nav-links a:hover,
+  .nav-links a:focus-visible {
+    background: var(--glass-fill);
+  }
+
+  /* Underline hover tidak cocok untuk link full-width */
+  .nav-links a::after {
+    display: none;
   }
 
   .hero {
