@@ -22,6 +22,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -179,7 +180,9 @@ nav {
 
 .hero-content {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* minmax(0, 1fr) — tanpa ini kolom tidak bisa menyusut di bawah lebar
+     min-content foto (400px) dan container meluber di viewport ~770px */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 60px;
   align-items: center;
 }
@@ -271,8 +274,12 @@ nav {
 }
 
 .hero-image img {
-  width: 400px;
-  height: 400px;
+  /* width:100% + max-width, bukan width fix — supaya kontribusi min-content
+     foto tidak mengunci lebar kolom grid dan memaksa container meluber */
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  aspect-ratio: 1;
   object-fit: cover;
   border-radius: 24px;
   border: 1px solid rgba(255, 255, 255, 0.20);
@@ -326,6 +333,10 @@ nav {
 
 section {
   padding: 100px 0;
+}
+
+section[id] {
+  scroll-margin-top: 100px;
 }
 
 .section-title {
@@ -915,13 +926,26 @@ footer p + p {
   }
 
   .hero-image img {
-    width: 280px;
-    height: 280px;
+    max-width: 280px;
+  }
+
+  nav {
+    justify-content: center;
   }
 
   .nav-links {
-    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 18px;
     font-size: 13px;
+  }
+
+  .hero {
+    padding-top: 120px;
+  }
+
+  section[id] {
+    scroll-margin-top: 120px;
   }
 
   .section-title {

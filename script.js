@@ -50,11 +50,14 @@ function renderFloatingElements() {
 
   if (!floatingContainer || !personal.floatingSkills) return;
 
-  // Posisi orbital tetap di luar batas foto — tidak menimpa gambar
+  // Posisi orbital tetap di luar batas foto — tidak menimpa gambar.
+  // Persentase dihitung dari lebar kolom .hero-image, yang tepi kanannya sudah
+  // menempel tepi container. Karena itu `right` tidak boleh negatif: nilai
+  // negatif melempar pill ke luar viewport dan membuatnya terpotong.
   const orbitalPositions = [
     { top: "-14%", right: "32%" }, // atas tengah
-    { top: "8%", right: "-30%" }, // kanan atas
-    { top: "55%", right: "-32%" }, // kanan bawah
+    { top: "8%", right: "4%" }, // kanan atas
+    { top: "55%", right: "0%" }, // kanan bawah
     { top: "105%", right: "28%" }, // bawah tengah
     { top: "92%", right: "82%" }, // bawah kiri
     { top: "5%", right: "92%" }, // kiri atas
