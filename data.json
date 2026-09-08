@@ -36,6 +36,14 @@
       "items": ["Claude AI", "ChatGPT", "Figma Design", "Github Copilot", "Version Control (Git)"]
     }
   ],
+  "languages": [
+    { "name": "TypeScript", "level": 92, "color": "#3178c6", "note": "Daily driver for mobile & web" },
+    { "name": "JavaScript", "level": 90, "color": "#f7df1e", "note": "ES6+, tooling & scripting" },
+    { "name": "HTML & CSS", "level": 85, "color": "#e34f26", "note": "Responsive layout & animation" },
+    { "name": "Kotlin / Java", "level": 55, "color": "#9d7bff", "note": "Android native modules" },
+    { "name": "Swift / Objective-C", "level": 45, "color": "#f05138", "note": "iOS native modules" },
+    { "name": "SQL", "level": 40, "color": "#22b8d6", "note": "Query & data modeling" }
+  ],
   "experience": [
     {
       "id": 1,

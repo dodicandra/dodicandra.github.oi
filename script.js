@@ -21,6 +21,7 @@ function initializePortfolio() {
   renderHeroSection();
   renderFloatingElements();
   renderSkills();
+  renderLanguages();
   renderExperience();
   renderProjects();
   renderContact();
@@ -95,6 +96,78 @@ function renderSkills() {
     `,
     )
     .join("");
+}
+
+// --- Programming languages --------------------------------------------------
+// `level` is a 0-100 percentage. Bars stay empty until the card scrolls into
+// view, then fill with a small stagger so the section reads as one motion.
+
+const LEVEL_MIN = 0;
+const LEVEL_MAX = 100;
+const BAR_STAGGER_MS = 110;
+const BAR_VISIBLE_RATIO = 0.35;
+
+function clampLevel(level) {
+  const numeric = Number(level);
+
+  if (!Number.isFinite(numeric)) {
+    console.error("Invalid language level, expected a number between 0 and 100:", level);
+    return LEVEL_MIN;
+  }
+
+  return Math.min(LEVEL_MAX, Math.max(LEVEL_MIN, Math.round(numeric)));
+}
+
+function renderLanguageCard(language, index) {
+  const level = clampLevel(language.level);
+  const accent = language.color || "var(--accent-violet)";
+  const note = language.note ? `<p class="language-note">${language.note}</p>` : "";
+
+  return `
+        <article class="language-card" style="--lang-accent: ${accent}; --lang-delay: ${index * BAR_STAGGER_MS}ms;">
+            <div class="language-head">
+                <span class="language-dot" aria-hidden="true"></span>
+                <h3 class="language-name">${language.name}</h3>
+                <span class="language-level">${level}%</span>
+            </div>
+            <div class="language-track" role="progressbar" aria-label="${language.name} proficiency"
+                 aria-valuenow="${level}" aria-valuemin="${LEVEL_MIN}" aria-valuemax="${LEVEL_MAX}">
+                <span class="language-fill" style="--lang-level: ${level}%;"></span>
+            </div>
+            ${note}
+        </article>
+    `;
+}
+
+// Fill each bar once, the first time its card becomes visible.
+function observeLanguageBars(grid) {
+  const observer = new IntersectionObserver(
+    (entries, self) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-filled");
+        self.unobserve(entry.target);
+      });
+    },
+    { threshold: BAR_VISIBLE_RATIO },
+  );
+
+  grid.querySelectorAll(".language-card").forEach((card) => observer.observe(card));
+}
+
+function renderLanguages() {
+  const { languages } = portfolioData;
+  const grid = document.querySelector(".languages-grid");
+
+  if (!grid) return;
+
+  if (!languages?.length) {
+    grid.innerHTML = "";
+    return;
+  }
+
+  grid.innerHTML = languages.map(renderLanguageCard).join("");
+  observeLanguageBars(grid);
 }
 
 // --- Date helpers -----------------------------------------------------------
@@ -335,7 +408,7 @@ function initializeAnimations() {
     });
   }, observerOptions);
 
-  document.querySelectorAll(".skill-card, .experience-group, .project-card").forEach((el) => {
+  document.querySelectorAll(".skill-card, .language-card, .experience-group, .project-card").forEach((el) => {
     el.style.opacity = "0";
     el.style.transform = "translateY(30px)";
     el.style.transition = "all 0.6s ease-out";
