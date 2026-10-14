@@ -181,7 +181,7 @@
       "description": "E-commerce mobile application for Wings Group, featuring product browsing, secure checkout, order tracking, and personalized recommendations.",
       "icon": "assets/wings-m.webp",
       "tags": ["React Native", "Native Integration", "Brown Field"],
-      "demoLink": "https://play.google.com/store/apps/details?id=id.code.wings&hl=en",
+      "demoLink": "https://play.google.com/store/apps/details?id=com.wingscorp.wingsstore",
       "githubLink": "#",
       "featured": true
     },
