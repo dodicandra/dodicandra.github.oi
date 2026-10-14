@@ -8,29 +8,41 @@
     content="Dodi Candra - Senior Frontend & Mobile Developer with 7+ years of experience in ReactJS and React Native">
   <meta name="keywords" content="Mobile Developer, React Native, ReactJS, Frontend Developer, TypeScript">
   <meta name="author" content="Dodi Candra">
-  <title>Dodi Candra - Mobile Developer Portfolio</title>
-  <link rel="icon" href="assets/nodejs.ico" type="image/x-icon">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dodi Candra — Senior frontend & mobile developer">
+  <meta property="og:description"
+    content="React Native and ReactJS developer building production apps for retail, healthcare and travel brands in Indonesia.">
+  <meta property="og:image" content="assets/profile.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Dodi Candra — Senior frontend & mobile developer</title>
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230b0b0c'/%3E%3Ctext x='50%25' y='54%25' fill='%23cfe08a' font-family='Georgia,serif' font-style='italic' font-size='34' text-anchor='middle' dominant-baseline='middle'%3Edc%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;800&family=Inter:wght@400;500&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sections.css">
 </head>
 
 <body>
-  <!-- Aurora Background -->
-  <div class="aurora-bg" aria-hidden="true">
-    <div class="aurora-orb orb-violet"></div>
-    <div class="aurora-orb orb-blue"></div>
-    <div class="aurora-orb orb-teal"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Ambient background -->
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-orb orb-accent"></div>
+    <div class="ambient-orb orb-neutral"></div>
+    <canvas class="particles" id="particles"></canvas>
   </div>
 
-  <!-- Header -->
-  <header>
-    <nav class="container">
-      <!-- <div class="logo">DODI</div> -->
+  <!-- Floating island navigation -->
+  <header class="site-header">
+    <nav class="nav-island" aria-label="Primary">
+      <a class="nav-mark" href="#home" aria-label="Dodi Candra, back to top">dc</a>
       <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false"
         aria-controls="nav-links">
-        <span class="nav-toggle-bar"></span>
         <span class="nav-toggle-bar"></span>
         <span class="nav-toggle-bar"></span>
       </button>
@@ -45,102 +57,132 @@
     </nav>
   </header>
 
-  <!-- Hero Section -->
-  <section id="home" class="hero">
-    <div class="container">
-      <div class="hero-content fade-in">
+  <main id="main">
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-content">
         <div class="hero-text">
-          <p class="subtitle">// FRONTEND DEVELOPER</p>
-          <h1>Hi, I'm <span class="name">DODI CANDRA</span></h1>
-          <p>Senior Frontend & Mobile Developer with 7+ years of experience in building exceptional web and mobile
-            applications using ReactJS and React Native.</p>
+          <span class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Open to new work</span>
+          <h1>Hi, I'm <span class="name">Dodi Candra</span></h1>
+          <p class="hero-lede">Senior Frontend & Mobile Developer with 5+ years of experience in building exceptional
+            web and mobile applications using ReactJS and React Native.</p>
           <div class="cta-buttons">
-            <a href="#projects" class="btn btn-primary">View Projects</a>
-            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+            <a href="#projects" class="btn btn-primary">
+              <span>View projects</span>
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M7 17 17 7M8 7h9v9" />
+                </svg>
+              </span>
+            </a>
+            <a href="#contact" class="btn-link">Contact me</a>
           </div>
         </div>
         <div class="hero-image">
-          <img src="assets/profile.png" alt="Dodi Candra" id="profile-img">
+          <div class="bezel bezel-photo">
+            <div class="bezel-core">
+              <img src="assets/profile.png" alt="Portrait of Dodi Candra" id="profile-img" width="400" height="400">
+            </div>
+          </div>
           <div class="floating-elements" id="floating-elements">
             <!-- Floating skills will be loaded dynamically from data.json -->
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Skills Section -->
-  <section id="skills">
-    <div class="container">
-      <h2 class="section-title">Skills & Expertise</h2>
-      <p class="section-subtitle">Technologies and tools I work with</p>
-      <div class="skills-grid">
-        <!-- Skills will be loaded dynamically from data.json -->
-        <div class="loading-placeholder">Loading skills...</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Programming Languages Section -->
-  <section id="languages">
-    <div class="container">
-      <h2 class="section-title">Programming Languages</h2>
-      <p class="section-subtitle">Proficiency across the languages I build with</p>
-      <div class="languages-grid">
-        <!-- Languages will be loaded dynamically from data.json -->
-        <div class="loading-placeholder">Loading languages...</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Experience Section -->
-  <section id="experience">
-    <div class="container">
-      <h2 class="section-title">Work Experience</h2>
-      <p class="section-subtitle">My professional journey</p>
-      <div class="experience-timeline">
-        <!-- Experience will be loaded dynamically from data.json -->
-        <div class="loading-placeholder">Loading experience...</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects Section -->
-  <section id="projects">
-    <div class="container">
-      <h2 class="section-title">Featured Projects</h2>
-      <p class="section-subtitle">Some of the projects I've worked on</p>
-      <div class="projects-grid">
-        <!-- Projects will be loaded dynamically from data.json -->
-        <div class="loading-placeholder">Loading projects...</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact">
-    <div class="container">
-      <h2 class="section-title">Get In Touch</h2>
-      <div class="contact-content">
-        <p class="section-subtitle">I'm currently available for freelance work and full-time opportunities. Feel free to
-          reach out!</p>
-        <div class="contact-info">
-          <!-- Contact will be loaded dynamically from data.json -->
-          <div class="loading-placeholder">Loading contact info...</div>
+    <!-- Skills Section -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">01 · Capabilities</span>
+          <h2 class="section-title">Skills & expertise</h2>
+          <p class="section-subtitle">Technologies and tools I work with</p>
+        </div>
+        <div class="skills-grid">
+          <!-- Skills will be loaded dynamically from data.json -->
+          <div class="loading-placeholder" aria-label="Loading skills"><span></span><span></span><span></span></div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Programming Languages Section -->
+    <section id="languages">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">02 · Languages</span>
+          <h2 class="section-title">Programming languages</h2>
+          <p class="section-subtitle">Proficiency across the languages I build with</p>
+        </div>
+        <div class="bezel">
+          <div class="bezel-core languages-grid">
+            <!-- Languages will be loaded dynamically from data.json -->
+            <div class="loading-placeholder" aria-label="Loading languages"><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+      <div class="container section-split">
+        <div class="section-head is-sticky">
+          <span class="eyebrow">03 · Experience</span>
+          <h2 class="section-title">Work experience</h2>
+          <p class="section-subtitle">My professional journey</p>
+        </div>
+        <div class="experience-timeline">
+          <!-- Experience will be loaded dynamically from data.json -->
+          <div class="loading-placeholder" aria-label="Loading experience"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">04 · Selected work</span>
+          <h2 class="section-title">Featured projects</h2>
+          <p class="section-subtitle">Some of the projects I've worked on</p>
+        </div>
+        <div class="projects-grid">
+          <!-- Projects will be loaded dynamically from data.json -->
+          <div class="loading-placeholder" aria-label="Loading projects"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container section-split">
+        <div class="section-head">
+          <span class="eyebrow">05 · Contact</span>
+          <h2 class="section-title">Get in <em>touch</em></h2>
+          <p class="section-subtitle">I'm currently available for freelance work and full-time opportunities. Feel free
+            to reach out.</p>
+        </div>
+        <div class="contact-info">
+          <!-- Contact will be loaded dynamically from data.json -->
+          <div class="loading-placeholder" aria-label="Loading contact info"><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- Footer -->
-  <footer>
-    <div class="container">
+  <footer class="site-footer">
+    <div class="container footer-row">
       <p>&copy; 2026 Dodi Candra. All rights reserved.</p>
-      <p style="margin-top: 10px; font-size: 14px;">Built with passion and React ⚛️</p>
+      <p class="footer-note">Built with HTML, CSS and a little JavaScript.</p>
+      <a class="footer-top" href="#home">Back to top ↑</a>
     </div>
   </footer>
 
   <script src="script.js"></script>
+  <script src="particles.js"></script>
 </body>
 
 </html>
